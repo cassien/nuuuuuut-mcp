@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.nuuuuuut/bike-repair",
   "title": "Nuuuuuut Mobile Bike Repair",
-  "description": "On-demand mobile bicycle repair workshop in France: check real-time availability, dynamic pricing, workshop labor catalog, and (via OAuth 2.1) customer saved addresses, orders, and Wallet balance.",
+  "description": "On-demand mobile bike repair in France: live workshop slots, dynamic pricing, and account tools.",
   "version": "1.4.2",
   "websiteUrl": "https://nuuuuuut.com",
   "repository": {
