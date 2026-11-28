@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.nuuuuuut/bike-repair",
   "title": "Nuuuuuut Mobile Bike Repair",
-  "description": "On-demand mobile bike repair in France: live workshop slots, dynamic pricing, and account tools.",
-  "version": "1.4.2",
+  "description": "Mobile bike repair in France: live slots, dynamic pricing, 46k+ parts catalog, and account tools.",
+  "version": "1.5.0",
   "websiteUrl": "https://nuuuuuut.com",
   "repository": {
     "url": "https://github.com/cassien/nuuuuuut-mcp",

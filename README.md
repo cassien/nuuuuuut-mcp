@@ -1,8 +1,8 @@
 # Nuuuuuut MCP Server
 
-> **FR :** Serveur MCP (*Model Context Protocol*) distant officiel pour **[Nuuuuuut](https://nuuuuuut.com)**, le service de réparation et d'entretien de vélos à domicile 7j/7 en France. Connectez Claude, Cursor, VS Code ou ChatGPT en Streamable HTTP (`https://nuuuuuut.com/mcp`) avec prise en charge OAuth 2.1 + PKCE.
+> **FR :** Serveur MCP (*Model Context Protocol*) distant officiel pour **[Nuuuuuut](https://nuuuuuut.com)**, le service de réparation et d'entretien de vélos à domicile 7j/7 en France + catalogue de plus de 46 000 pièces et accessoires vélo. Connectez Claude, Cursor, VS Code ou ChatGPT en Streamable HTTP (`https://nuuuuuut.com/mcp`) avec prise en charge OAuth 2.1 + PKCE.
 
-Official remote **Model Context Protocol (MCP)** server for **[Nuuuuuut](https://nuuuuuut.com)** — on-demand mobile bicycle repair workshops across France, 7 days a week.
+Official remote **Model Context Protocol (MCP)** server for **[Nuuuuuut](https://nuuuuuut.com)** — on-demand mobile bicycle repair workshops across France (7 days a week) plus a 46,000+ bicycle parts & accessories catalog.
 
 - **Endpoint (Streamable HTTP):** `https://nuuuuuut.com/mcp`
 - **MCP Protocol Versions:** `2025-06-18`, `2025-03-26`, `2024-11-05`
@@ -17,7 +17,7 @@ Official remote **Model Context Protocol (MCP)** server for **[Nuuuuuut](https:/
 1. Go to **Settings -> Connectors -> Add custom connector**
 2. Name: `Nuuuuuut`
 3. Remote MCP Server URL: `https://nuuuuuut.com/mcp`
-4. Click **Connect** and sign in with your Nuuuuuut account (or use without login for public availability & pricing tools).
+4. Click **Connect** and sign in with your Nuuuuuut account (or use without login for public availability, pricing & catalog tools).
 
 ### Claude Code CLI
 ```bash
@@ -63,7 +63,7 @@ claude mcp add --transport http nuuuuuut https://nuuuuuut.com/mcp
 
 ## Capabilities
 
-### Tools (7 read-only tools)
+### Tools (8 read-only tools)
 
 | Tool | Auth | Description |
 | --- | --- | --- |
@@ -71,6 +71,7 @@ claude mcp add --transport http nuuuuuut https://nuuuuuut.com/mcp
 | `get_services` | Public | Lists active bookable mobile workshop packages (fast puncture repair, monthly checkup, annual overhaul, assembly) with codes and durations. |
 | `check_availability` | Public | Checks mobile workshop coverage, fastest & cheapest timeslots, dynamic EUR pricing, and returns a localized booking link for a complete postal address (`address` = street + postal code + city). |
 | `get_repair_pricing` | Public | Searches and filters the 61 published bicycle workshop labor operations (Transmission, Braking, Wheels, E-bike, etc.) with EUR prices. |
+| `search_products` | Public | Searches the 46,000+ bicycle parts, tires, tubes, components, and accessories catalog by keyword, SKU, or EAN barcode, returning EUR prices and direct `nuuuuuut.com` product URLs. |
 | `get_my_profile` | OAuth 2.1 | Returns the signed-in user's profile, preferred language, Wallet balance, and saved intervention addresses. |
 | `get_my_orders` | OAuth 2.1 | Returns the signed-in customer's recent orders, line items, and scheduled intervention slots. |
 | `get_my_wallet` | OAuth 2.1 | Returns the signed-in customer's Wallet balance in EUR and recent credit/debit movements. |
@@ -100,10 +101,11 @@ claude mcp add --transport http nuuuuuut https://nuuuuuut.com/mcp
 
 ---
 
-## Security & Privacy
+## Security, Rate Limits & Privacy
 
-- **Strictly read-only:** None of the exposed MCP tools mutate user data, confirm bookings, or initiate payments. Final booking confirmation always happens directly on Nuuuuuut via the returned `booking_url`.
+- **Strictly read-only:** None of the exposed MCP tools mutate user data, confirm bookings, or initiate payments. Final booking or product purchase always happens directly on Nuuuuuut via the returned URLs.
 - **OAuth 2.1 + PKCE:** Personal tools (`get_my_profile`, `get_my_orders`, `get_my_wallet`) require a valid Bearer token (`scope="mcp"`) obtained after explicit user consent. Invalid or missing tokens return HTTP `401` with an RFC 9728 `WWW-Authenticate` challenge.
+- **Abuse protection:** Built-in rate limiting applies on `/mcp` (`180` requests/min globally, `60` searches/min and `500`/hour on `search_products`, max `10` JSON-RPC items per batch, no `offset` catalog scraping).
 
 ---
 
