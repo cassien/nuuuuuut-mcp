@@ -1,0 +1,21 @@
+name: MCP Healthcheck
+
+on:
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+
+jobs:
+  healthcheck:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate server.json
+        run: python3 -c 'import json; json.load(open("server.json"))'
+
+      - name: Run live MCP smoke tests
+        run: |
+          chmod +x scripts/test-mcp.sh
+          ./scripts/test-mcp.sh
