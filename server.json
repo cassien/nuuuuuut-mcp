@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.nuuuuuut/bike-repair",
   "title": "Nuuuuuut Mobile Bike Repair",
-  "description": "Mobile bike repair in France: live slots, booking, Stripe SPT/MPP payments, 41k+ parts & account.",
-  "version": "1.9.0",
+  "description": "Bike repair: live slots in La Rochelle (17000+, 20 towns), 1-click mechanics in 15 EU countries.",
+  "version": "1.10.0",
   "websiteUrl": "https://nuuuuuut.com",
   "repository": {
     "url": "https://github.com/cassien/nuuuuuut-mcp",

@@ -8,8 +8,10 @@ curl -fsS "${BASE_URL}/.well-known/mcp.json" -H "Accept: application/json" | pyt
 import json, sys
 data = json.load(sys.stdin)
 assert data["endpoint"].endswith("/mcp"), data
-assert len(data["tools"]) >= 12, data
-print("  OK:", data["name"], "v" + data["version"], "tools=" + str(len(data["tools"])))
+assert len(data["tools"]) >= 13, data
+res_uris = [r["uri"] if isinstance(r, dict) else r for r in data.get("resources", [])]
+assert "nuuuuuut://coverage" in res_uris, res_uris
+print("  OK:", data["name"], "v" + data["version"], "tools=" + str(len(data["tools"])), "resources=" + str(len(res_uris)))
 '
 
 echo "[2/4] Testing JSON-RPC initialize"
@@ -38,6 +40,7 @@ required = [
     "get_available_slots",
     "create_booking_order",
     "complete_booking_payment",
+    "request_nearby_mechanics",
     "search_products",
     "top_up_wallet",
 ]
