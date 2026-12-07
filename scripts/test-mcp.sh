@@ -8,7 +8,7 @@ curl -fsS "${BASE_URL}/.well-known/mcp.json" -H "Accept: application/json" | pyt
 import json, sys
 data = json.load(sys.stdin)
 assert data["endpoint"].endswith("/mcp"), data
-assert len(data["tools"]) >= 7, data
+assert len(data["tools"]) >= 12, data
 print("  OK:", data["name"], "v" + data["version"], "tools=" + str(len(data["tools"])))
 '
 
@@ -32,7 +32,17 @@ curl -fsS -X POST "${BASE_URL}/mcp" \
   | python3 -c '
 import json, sys
 tools = [t["name"] for t in json.load(sys.stdin)["result"]["tools"]]
-assert "check_availability" in tools and "get_services" in tools, tools
+required = [
+    "check_availability",
+    "get_services",
+    "get_available_slots",
+    "create_booking_order",
+    "complete_booking_payment",
+    "search_products",
+    "top_up_wallet",
+]
+missing = [t for t in required if t not in tools]
+assert not missing, f"Missing tools: {missing} (got {tools})"
 print("  OK: tools=" + ", ".join(tools))
 '
 
